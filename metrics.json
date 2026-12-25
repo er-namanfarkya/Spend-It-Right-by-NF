@@ -1,0 +1,90 @@
+{
+  "split": {
+    "train_rows": 9919,
+    "cal_rows": 1700,
+    "test_rows": 2551,
+    "train_end": "2018-03-30",
+    "test_start": "2018-05-01",
+    "test_end": "2018-06-13"
+  },
+  "baselines": {
+    "trained_gbrt": {
+      "mae_log": 0.5777,
+      "rmse_log": 0.7842,
+      "mape_pct": 73.7
+    },
+    "recent_3post_avg": {
+      "mae_log": 0.6181,
+      "rmse_log": 0.8621,
+      "mape_pct": 84.2
+    },
+    "llm_heuristic_proxy": {
+      "mae_log": 0.6329,
+      "rmse_log": 0.8407,
+      "mape_pct": 74.4
+    }
+  },
+  "calibration": {
+    "target_coverage_pct": 80.0,
+    "empirical_coverage_pct": 78.3,
+    "below_p10_pct": 11.3,
+    "above_p90_pct": 10.5,
+    "median_relative_width": 1.97,
+    "conformal_q_hat": 1.669
+  },
+  "backtest": {
+    "budget_inr": 1000000,
+    "our_plan_spend_inr": 1000000,
+    "our_plan_creators": 8,
+    "our_plan_covered_in_test": 7,
+    "our_plan_realized_views": 32340712,
+    "most_followed_spend_inr": 1000000,
+    "most_followed_creators": 5,
+    "most_followed_covered_in_test": 4,
+    "most_followed_realized_views": 24256220,
+    "realized_lift_pct": 33.3
+  },
+  "top_features": [
+    {
+      "feature": "prev_momentum",
+      "importance": 0.3225
+    },
+    {
+      "feature": "prev_log_views_mean3",
+      "importance": 0.2851
+    },
+    {
+      "feature": "prev_days_since_post",
+      "importance": 0.0914
+    },
+    {
+      "feature": "prev_post_count",
+      "importance": 0.0576
+    },
+    {
+      "feature": "prev_comment_ratio_mean5",
+      "importance": 0.0304
+    },
+    {
+      "feature": "prev_log_views_std5",
+      "importance": 0.0297
+    },
+    {
+      "feature": "prev_log_views_mean5",
+      "importance": 0.0253
+    },
+    {
+      "feature": "prev_log_views_all",
+      "importance": 0.0237
+    }
+  ],
+  "leakage_audit": [
+    "All rolling/expanding creator stats use strictly shift(1) prior posts only.",
+    "Topic momentum features use strictly prior posts before target publish_time.",
+    "follower_count_snapshot is EXCLUDED from ML model features and used ONLY for the naive 'most-followed' baseline comparison.",
+    "Creator prices are SIMULATED (CPM-based) and explicitly labeled SIMULATED everywhere."
+  ],
+  "data_source": "REAL_PUBLIC",
+  "total_creators": 690,
+  "total_raw_posts": 14860
+}
